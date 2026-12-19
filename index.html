@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
+<title>เกมชีวิตและการค้า</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anantason:wght@400;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="start" class="screen active">
+  <div class="center-wrap">
+    <div class="hero-card">
+      <div class="eyebrow">เกมจำลองการค้าและการใช้ชีวิต</div>
+      <h1>เกมชีวิตและการค้า</h1>
+      <p class="lead">เถ้าแก่เริ่มชีวิตตอนอายุ 20 ปี ด้วยเงินในกระเป๋า 1,000 บาท ค้าขายให้ได้กำไร ดูแลสุขภาพให้ดี และทิ้งมรดกไว้ให้ลูกหลาน</p>
+      <ol class="rules">
+        <li><span class="n">1</span><span>ทุกปีราคาสินค้าจะขึ้นหรือลงแบบสุ่ม ซื้อตอนถูกแล้วขายตอนแพงให้ได้กำไร</span></li>
+        <li><span class="n">2</span><span>สินค้าบางอย่างจะหายจากตลาดบางปี และแต่ละปีซื้อได้จำกัดจำนวน</span></li>
+        <li><span class="n">3</span><span>อายุ 26 ปีขึ้นไป สุขภาพจะลดลงปีละ 3 แต้ม ตั้งแต่อายุ 30 ปี ทุก 2 ปีจะมีให้รักษาสุขภาพ</span></li>
+        <li><span class="n">4</span><span>มีตลาดหุ้น ตลาดมืด และร้านการ์ดเสี่ยงโชคที่เปิดเป็นครั้งคราว</span></li>
+        <li><span class="n">5</span><span>สุขภาพหมดเมื่อไหร่ เกมจบทันที ดูสรุปชีวิตและมรดกของเถ้าแก่ได้ตอนจบ</span></li>
+      </ol>
+      <button class="btn-primary btn-big" data-act="start">เริ่มเกม</button>
+    </div>
+  </div>
+</section>
+
+<section id="game" class="screen">
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">ชีวิตและการค้า</div>
+      <div class="stats">
+        <div class="stat"><span>อายุ</span><b id="s-age"></b></div>
+        <div class="stat"><span>ปีในเกม</span><b id="s-year"></b></div>
+        <div class="stat"><span>เงินสด</span><b id="s-money"></b></div>
+        <div class="stat hstat"><span>สุขภาพ</span><b id="s-health"></b><div class="bar"><i id="s-hbar"></i></div></div>
+      </div>
+      <div class="actions">
+        <button id="btn-treat" data-act="treat"></button>
+        <button id="btn-next" class="btn-primary" data-act="next">ข้ามไปปีถัดไป</button>
+      </div>
+    </header>
+
+    <div class="events">
+      <button class="ev" id="ev-stock" data-act="modal" data-id="stock"></button>
+      <button class="ev" id="ev-black" data-act="modal" data-id="black"></button>
+      <button class="ev" id="ev-card" data-act="modal" data-id="card"></button>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>ตลาดสินค้าประจำปี</h2>
+            <p class="sub" id="mkt-sub" style="margin:0"></p>
+          </div>
+          <div class="qty" id="qty-main"></div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              <th>สินค้า</th><th class="num">ราคา</th><th class="num">เทียบปีก่อน</th><th class="num">ซื้อได้อีก</th><th></th><th></th>
+            </tr></thead>
+            <tbody id="mkt-body"></tbody>
+          </table>
+        </div>
+        <p class="note" id="mkt-note"></p>
+      </section>
+
+      <aside style="display:grid;gap:16px">
+        <section class="card">
+          <h2>คลังสินค้าของคุณ</h2>
+          <p class="sub">สินค้าที่ตลาดไม่รับซื้อในปีนี้ ขายไม่ได้จนกว่าจะกลับมาวางขาย</p>
+          <div id="inv"></div>
+          <div class="section-title">หุ้นในมือ</div>
+          <div id="shares"></div>
+          <div class="section-title">ของสะสมจากตลาดมืด</div>
+          <div id="arts"></div>
+        </section>
+        <section class="card">
+          <h2>บันทึกเหตุการณ์</h2>
+          <div class="log" id="log"></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="over" class="screen">
+  <div class="center-wrap">
+    <div class="hero-card over-card">
+      <div class="eyebrow">จบเกม</div>
+      <h1 id="o-title"></h1>
+      <p class="lead" id="o-reason"></p>
+      <div class="stat-grid">
+        <div class="big-stat"><span>อายุที่ไปถึง</span><b id="o-age"></b></div>
+        <div class="big-stat"><span>เงินสดสูงสุดที่เคยมี</span><b id="o-peak"></b></div>
+        <div class="big-stat"><span>ผ่านมาแล้ว</span><b id="o-years"></b></div>
+      </div>
+      <div class="heir">
+        <h3>มรดกให้ลูกหลาน</h3>
+        <div id="o-heir"></div>
+      </div>
+      <button class="btn-primary btn-big" data-act="restart">เริ่มเกมใหม่</button>
+    </div>
+  </div>
+</section>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("PWA Ready"))
+      .catch(error => console.error("PWA Error:", error));
+  });
+}
+  </script>
+</body>
+</html>
